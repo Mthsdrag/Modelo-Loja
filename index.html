@@ -3,126 +3,413 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sua Loja | Novidades e Atendimento</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Áquila Kids | Moda Infantil em Itapetininga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-light: #FFFDF9;
+      --bg-soft: #F4F7FB;
+      --primary: #FF6B6B;
+      --primary-dark: #E55353;
+      --secondary: #3A86FF;
+      --accent: #FFB703;
+      --dark: #1F2937;
+      --muted: #64748B;
+      --white: #FFFFFF;
+      --border: #E8ECF2;
+      --whats: #25D366;
+      --whats-dark: #1EBE5D;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(180deg, #FAF7F4 0%, #EFE8E1 100%);
-      color: #2B2623;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .card {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 14px 34px rgba(43, 38, 35, 0.08);
-      border: 1px solid #EAE2DA;
-    }
-    .avatar {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #F6F1EC;
-      border: 2.5px solid #C8A98E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1F1B18;
-      margin-bottom: 4px;
-    }
-    .subtitle {
-      font-size: 13.5px;
-      color: #7C7169;
-      margin-bottom: 24px;
-    }
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 18px;
-      margin-bottom: 12px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14.5px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-whats {
-      background: #25D366;
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
-    }
-    .btn-dark {
-      background: #2B2623;
-      color: #FFFFFF;
-    }
-    .btn-outline {
-      background: #FAF7F4;
-      color: #2B2623;
-      border: 1.5px solid #E2D7CD;
-    }
-    .info-box {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid #EFE8E1;
-      font-size: 13px;
-      color: #6E635B;
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--dark);
       line-height: 1.6;
     }
-    .info-box strong { color: #1F1B18; }
-    .footer {
-      margin-top: 18px;
-      font-size: 11px;
-      color: #A69B92;
+    h1, h2, h3, .brand { font-family: 'Fredoka', sans-serif; }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .btn-nav {
+      background: var(--whats);
+      color: var(--white) !important;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 14px !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFF5F5 0%, #EEF5FF 100%);
+      padding: 68px 20px 60px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      color: var(--dark);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .badge span { color: #F59E0B; }
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .hero h1 strong { color: var(--primary); font-weight: 700; }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      transition: 0.2s;
+    }
+    .btn-whats {
+      background: var(--whats);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+    }
+    .btn-whats:hover { background: var(--whats-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--dark);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Sections */
+    section { padding: 64px 20px; }
+    .alt-bg { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .container { max-width: 1040px; margin: 0 auto; }
+    .sec-head { text-align: center; margin-bottom: 38px; }
+    .sec-head h2 { font-size: 32px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Categorias */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 20px rgba(31, 41, 55, 0.04);
+      transition: 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .cat-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #FFF0F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .cat-card:nth-child(2) .cat-icon { background: #EBF4FF; }
+    .cat-card:nth-child(3) .cat-icon { background: #FFF8E6; }
+    .cat-card:nth-child(4) .cat-icon { background: #ECFDF5; }
+    .cat-card h3 { font-size: 20px; margin-bottom: 8px; }
+    .cat-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .btn-small {
+      display: inline-block;
+      padding: 10px 14px;
+      background: var(--bg-soft);
+      color: var(--dark);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: 0.2s;
+    }
+    .btn-small:hover { background: var(--primary); color: var(--white); }
+
+    /* Diferenciais */
+    .feat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
+    .feat-card h3 { font-size: 18px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .feat-card p { font-size: 14px; color: var(--muted); }
+
+    /* Localização */
+    .loc-box {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      align-items: center;
+    }
+    .loc-info h2 { font-size: 28px; margin-bottom: 14px; }
+    .loc-item { margin-bottom: 14px; font-size: 15px; color: var(--muted); }
+    .loc-item strong { color: var(--dark); display: block; }
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 34px 20px;
+      font-size: 14px;
+    }
+    footer strong { color: var(--white); }
+
+    /* Flutuante */
+    .float-whats {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whats);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn-nav) { display: none; }
+      .hero h1 { font-size: 30px; }
+      .loc-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar">🛍️</div>
-    <h1>Sua Loja</h1>
-    <p class="subtitle">Novidades • Atendimento Exclusivo • Itapetininga/SP</p>
 
-    <a class="btn btn-whats" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Vim%20pelo%20link%20da%20loja%20e%20gostaria%20de%20atendimento." target="_blank">
-      💬 Chamar no WhatsApp
-    </a>
-
-    <a class="btn btn-dark" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20ver%20as%20novidades%20dispon%C3%ADveis." target="_blank">
-      ✨ Ver Novidades e Catálogo
-    </a>
-
-    <a class="btn btn-outline" href="https://instagram.com" target="_blank">
-      📸 Seguir no Instagram
-    </a>
-
-    <a class="btn btn-outline" href="https://maps.google.com" target="_blank">
-      📍 Como Chegar na Loja
-    </a>
-
-    <div class="info-box">
-      <p><strong>Endereço:</strong> Rua Exemplo, 123 – Centro, Itapetininga/SP</p>
-      <p style="margin-top: 6px;"><strong>Horário:</strong> Seg a Sex: 9h às 18h | Sáb: 9h às 14h</p>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">🎈 Áquila <span>Kids</span></a>
+      <nav class="nav-links">
+        <a href="#colecoes">Coleções</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#localizacao">Onde Estamos</a>
+        <a class="btn-nav" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20%C3%81quila%20Kids%20e%20gostaria%20de%20atendimento." target="_blank">WhatsApp</a>
+      </nav>
     </div>
+  </header>
 
-    <p class="footer">Modelo demonstrativo • Personalizamos com sua logo e cores</p>
-  </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge"><span>★★★★★</span> 5.0 no Google • Parque São Bento, Itapetininga</div>
+      <h1>Moda infantil cheia de <strong>conforto e estilo</strong> para os pequenos</h1>
+      <p>Roupas lindas, resistentes e confortáveis para brincar, passear e aproveitar cada fase. Chame no WhatsApp para consultar tamanhos e receber as novidades da semana!</p>
+      <div class="hero-btns">
+        <a class="btn btn-whats" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Gostaria%20de%20ver%20as%20novidades%20da%20%C3%81quila%20Kids!" target="_blank">
+          💬 Ver Novidades no WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="#colecoes">
+          🛍️ Explorar Categorias
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="colecoes">
+    <div class="container">
+      <div class="sec-head">
+        <h2>O que você encontra na Áquila Kids</h2>
+        <p>Clique na categoria desejada para consultar modelos e numerações disponíveis hoje</p>
+      </div>
+      <div class="grid-4">
+        <div class="cat-card">
+          <div>
+            <div class="cat-icon">👗</div>
+            <h3>Moda Meninas</h3>
+            <p>Vestidos, conjuntinhos e looks cheios de charme para o dia a dia e passeios.</p>
+          </div>
+          <a class="btn-small" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Gostaria%20de%20ver%20op%C3%A7%C3%B5es%20de%20Moda%20Meninas." target="_blank">Consultar no WhatsApp →</a>
+        </div>
+
+        <div class="cat-card">
+          <div>
+            <div class="cat-icon">👕</div>
+            <h3>Moda Meninos</h3>
+            <p>Camisetas, bermudas e conjuntos confortáveis e estilosos para brincar livremente.</p>
+          </div>
+          <a class="btn-small" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Gostaria%20de%20ver%20op%C3%A7%C3%B5es%20de%20Moda%20Meninos." target="_blank">Consultar no WhatsApp →</a>
+        </div>
+
+        <div class="cat-card">
+          <div>
+            <div class="cat-icon">✨</div>
+            <h3>Looks de Passeio</h3>
+            <p>Produções especiais para aniversários, festas e ocasiões marcantes.</p>
+          </div>
+          <a class="btn-small" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Procuro%20um%20look%20infantil%20para%20passeio%20ou%20festa." target="_blank">Consultar no WhatsApp →</a>
+        </div>
+
+        <div class="cat-card">
+          <div>
+            <div class="cat-icon">🎁</div>
+            <h3>Opções para Presente</h3>
+            <p>Peças escolhidas com carinho para acertar em cheio no presente das crianças.</p>
+          </div>
+          <a class="btn-small" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Estou%20procurando%20uma%20op%C3%A7%C3%A3o%20para%20presente%20infantil." target="_blank">Consultar no WhatsApp →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diferenciais" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Por que as famílias escolhem a Áquila Kids</h2>
+        <p>Atendimento próximo e prático no Parque São Bento</p>
+      </div>
+      <div class="grid-4">
+        <div class="feat-card">
+          <h3>⭐ Loja 5 Estrelas</h3>
+          <p>Avaliação máxima dos clientes pela qualidade das peças e pelo atendimento.</p>
+        </div>
+        <div class="feat-card">
+          <h3>📱 Fotos no WhatsApp</h3>
+          <p>Enviamos as opções no tamanho certo do seu filho antes mesmo de você sair de casa.</p>
+        </div>
+        <div class="feat-card">
+          <h3>🧸 Tecidos Confortáveis</h3>
+          <p>Modelagens pensadas para acompanhar o ritmo das crianças sem apertar.</p>
+        </div>
+        <div class="feat-card">
+          <h3>💳 Pagamento Facilitado</h3>
+          <p>Praticidade na hora de fechar suas compras com condições que cabem no bolso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="localizacao">
+    <div class="container">
+      <div class="loc-box">
+        <div class="loc-info">
+          <h2>Venha visitar a Áquila Kids</h2>
+          <div class="loc-item">
+            <strong>📍 Endereço</strong>
+            R. Jair Vieira da Silva, 103 – Parque São Bento, Itapetininga/SP
+          </div>
+          <div class="loc-item">
+            <strong>🕒 Horário de Atendimento</strong>
+            Período da tarde – a partir das 13h30
+          </div>
+          <div class="loc-item">
+            <strong>💬 WhatsApp</strong>
+            (15) 98824-6204
+          </div>
+          <a class="btn btn-whats" style="margin-top: 8px;" href="https://www.google.com/maps/search/?api=1&query=R.+Jair+Vieira+da+Silva,+103+-+Parque+Sao+Bento,+Itapetininga+-+SP" target="_blank">
+            📍 Abrir Rota no Google Maps
+          </a>
+        </div>
+        <div>
+          <iframe class="map-frame" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=R.%20Jair%20Vieira%20da%20Silva,%20103%20-%20Parque%20Sao%20Bento,%20Itapetininga%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Áquila Kids</strong> • Moda Infantil em Itapetininga/SP</p>
+    <p>R. Jair Vieira da Silva, 103 – Parque São Bento</p>
+    <p style="font-size: 12px; opacity: 0.7; margin-top: 10px;">Prévia exclusiva desenvolvida para Áquila Kids</p>
+  </footer>
+
+  <a class="float-whats" href="https://wa.me/5515988246204?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20%C3%81quila%20Kids!" target="_blank">
+    💬 Falar no WhatsApp
+  </a>
+
 </body>
 </html>
